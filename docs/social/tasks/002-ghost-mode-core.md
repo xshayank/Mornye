@@ -33,6 +33,19 @@ interval appears later in shared summaries, streaks, or queues.
 - Document what local data is still retained (e.g. playback resume
   position) in `docs/social/ghost-mode.md`.
 
+## Scope after task 001 (read egress-map.md first)
+
+Task 001 found ~18 egress paths. This task wires only the core four:
+the gate itself, statistics recorder, the three scrobblers (+ held
+queue), and Discord presence/artwork resolver. Mornye Link, autoplay
+learning, HomeRecommendations, radio telemetry, lyrics auto-translate,
+podcast chapters, and auto-backup are task 002b. Do not expand scope.
+
+Also decide and record in docs/social/ghost-mode.md: (1) playback-resume
+persistence in Ghost Mode (suppress vs documented retention), and
+(2) how a user recovers from corrupt-prefs fail-closed state (mode
+unknown must not be permanent once settings are re-saved successfully).
+
 ## Work
 
 1. Add `ghostModeEnabled` to settings (`lib/models/settings.dart` +

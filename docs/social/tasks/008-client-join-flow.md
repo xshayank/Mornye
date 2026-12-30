@@ -14,6 +14,11 @@ a central Mornye account and without weakening offline use.
 
 - Dismissing Social, signing out, or losing the server leaves playback,
   local profile, library, and statistics fully working (A01).
+- **Pilot honesty (Ghost Mode deferred):** onboarding must state that
+  Social encryption protects shared content, while existing features
+  (scrobbling, Discord presence, home recommendations, Link sync) still
+  follow the user's current settings — with a link to those settings.
+  Never imply joining Social makes listening private overall.
 - Joining never activates scrobbling/Discord, widens audiences, or
   backfills history. Pre-existing external integrations are disclosed
   during setup.

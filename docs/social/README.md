@@ -27,6 +27,24 @@ Do not skip Stage 1. Ghost Mode correctness (nothing private ever leaves
 the device or enters shared statistics) is the foundation every later task
 depends on, and it is the part most likely to be accepted upstream.
 
+
+## Order change (2026-12-30, Jack's decision)
+
+Stage 2 (the friends pilot) goes first. Stage 1 Ghost Mode tasks
+(002/002b/003) are deferred until after the pilot works. Tasks 004 and
+005 are not skipped: their minimal models are folded into 011 and 010
+respectively, since encrypted delivery needs something to deliver.
+Task 001 (egress audit) is done and merged.
+
+Consequence to be honest about: until Ghost Mode lands, the pilot's
+privacy guarantee covers social content only. Existing egress
+(scrobblers, Discord, HomeRecommendations, Link sync) still follows each
+user's current toggles, and pilot onboarding (008) must disclose that
+plainly instead of implying total privacy.
+
+Revised order: 006 → 007 (decision gate) → 008 → 009 → 010 (incl. 005)
+→ 011 (incl. 004) → 012 → 013 → then 002 → 002b → 003.
+
 ## What the audit found (differences from the brief)
 
 - **Discord Rich Presence already exists** (`lib/services/discord_presence_service.dart`,
@@ -73,7 +91,8 @@ depends on, and it is the part most likely to be accepted upstream.
 |---|------|-------|------------|
 | 001 | Egress audit + privacy gate design | 1 | — |
 | 002 | Ghost Mode core (collection-time suppression) | 1 | 001 |
-| 003 | Ghost Mode UI (Now Playing + settings) | 1 | 002 |
+| 002b | Ghost Mode: remaining egress (Link, autoplay, radio, …) | 1 | 002 |
+| 003 | Ghost Mode UI (Now Playing + settings) | 1 | 002, 002b |
 | 004 | Selective profile card model + preview-as-friend | 1 | 001 |
 | 005 | Song recommendation payload + local matching | 1 | 001 |
 | 006 | Social relay server skeleton (invite-only, opaque inbox) | 2 | 001 |

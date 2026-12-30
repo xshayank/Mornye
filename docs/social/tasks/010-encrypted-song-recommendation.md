@@ -1,6 +1,6 @@
 # 010 — Encrypted song recommendation end-to-end
 
-Stage 2 · Depends on: 005, 009 · Brief: §2 "Share a song", §5, A05/A06
+Stage 2 · Depends on: 009 (005 folded in, see below) · Brief: §2 "Share a song", §5, A05/A06
 Branch: `social/010-song-delivery`
 
 ## Outcome
@@ -8,6 +8,14 @@ Branch: `social/010-song-delivery`
 The brief's first milestone, part 2: Luna sends Sam a private song
 recommendation; Sam's device matches it locally and chooses to play,
 save, react, or reply. Operator and third members cannot read it.
+
+## Includes task 005 (do it first, in this branch or a stacked PR)
+
+Build the minimal `SongRecommendation` payload + local matcher from
+`005-song-recommendation-payload.md` before the transport work: allowlist
+fields only (title, artist, album, duration, ISRC, note), stripping
+tested, ISRC-then-fuzzy matching, ambiguous versions prompt, no network
+on receipt. Keep it as its own commit/PR if reviewable that way.
 
 ## Constraints
 

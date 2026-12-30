@@ -1,6 +1,6 @@
 # 011 — Encrypted profile card delivery
 
-Stage 2 · Depends on: 004, 009 · Brief: §2 profile, §3 table, A04/A06
+Stage 2 · Depends on: 009, 010 (004 folded in, see below) · Brief: §2 profile, §3 table, A04/A06
 Branch: `social/011-card-delivery`
 
 ## Outcome
@@ -8,6 +8,14 @@ Branch: `social/011-card-delivery`
 A selectively shared profile card (task 004 model) delivered encrypted
 to chosen verified friends, snapshot-only, with preview-as-friend using
 exactly the bytes that will be sent.
+
+## Includes task 004 (do it first, in this branch or a stacked PR)
+
+Build the minimal `SharedProfileCard` allowlist model + preview-as-friend
+from `004-selective-profile-card.md` before delivery: per-field
+selection, on-device stats, versioned JSON, hidden fields absent from
+payload bytes (A04). Note: without Ghost Mode (deferred), card totals
+reflect recorded statistics as-is; the editor must not claim otherwise.
 
 ## Constraints
 
